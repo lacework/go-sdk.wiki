@@ -25,10 +25,15 @@ This step requires human intervention to update and/or add relevant documentatio
 the release notes, look at previous releases for guidance:  
 - https://github.com/lacework/go-sdk/releases 💯 ⭐ 📝 
 
-Once finished updating, open a Pull Request by following the URL:
+Once you've finished updating and polishing the release notes and changelog, open a  
+Pull Request by following the URL:
 * https://github.com/lacework/go-sdk/pull/new/release
 
-This will allow team members to do any final review, once having a +1 you can merge it! 🙌🏽
+Use the content of the `RELEASE_NOTES.md` as the description of the PR. Here is an  
+example of how the PR should look like: https://github.com/lacework/go-sdk/pull/116
+
+This will allow team members to do any final review, wait for at least one approval,  
+then proceed to merge! 🙌🏽 :shipit: ✨ 
 
 ## Publish Release
 ```
