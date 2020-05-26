@@ -61,13 +61,31 @@ To github.com:lacework/go-sdk.git
 
 Open the link provided by the command 👆🏽 and click "edit tag" to convert the tag into a  
 release, update the release title with the tag name and the description using the content  
-of the `RELEASE_NOTES.md`, finally, upload all files generated inside the `bin/` folder.
+of the `RELEASE_NOTES.md`, finally, upload all files generated inside the `bin/` folder  
+and click "publish release". 🎆
 
 ## Build and Publish Docker Images
+After publishing a new release, we need to rebuild and publish all our docker images, run  
+the following command from the root of the repository:
+
+_NOTE: This step could take some time to run depending on your internet speed._
+
 ```
-make release-containers
+$ make release-containers
+...
+--> lacework-cli: releasing container from SCRATCH
+--> lacework-cli: releasing container for ubi-8
+--> lacework-cli: releasing container for centos-8
+--> lacework-cli: releasing container for debian-10
+--> lacework-cli: releasing container for ubuntu-1804
+--> lacework-cli: releasing container for amazonlinux-2
+--> lacework-cli: creating docker manifest
+--> lacework-cli: pushing docker manifest
+--> lacework-cli: All docker containers have been released! (https://hub.docker.com/repository/docker/techallylw/lacework-cli)
 ```
-## Update Version: Add `-dev` Tag 
+
+## Update Version: Add `-dev` Tag
+Make sure to update the version (and add the `-dev` tag) to finalize the release process:
 ```
 make release-patch-version
 ```
