@@ -96,5 +96,5 @@ scripts/release.sh version patch
 --> go-sdk: version bumped from v0.1.13 to v0.1.14-dev
 --> go-sdk: pushing version bump to 'master'. [Press Enter to continue]
 
-[master 8e7ac41] chore: bump version to v0.1.14-dev
+[master 8e7ac41] version bump to v0.1.14-dev
 ```
