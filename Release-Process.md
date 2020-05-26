@@ -86,6 +86,15 @@ $ make release-containers
 
 ## Update Version: Add `-dev` Tag
 Make sure to update the version (and add the `-dev` tag) to finalize the release process:
+
+_NOTE: Verify that the updated version is the correct one before hitting 'Enter'._
+
 ```
-make release-patch-version
+$ make release-patch-version
+scripts/release.sh version patch
+--> go-sdk: updating version after release
+--> go-sdk: version bumped from v0.1.13 to v0.1.14-dev
+--> go-sdk: pushing version bump to 'master'. [Press Enter to continue]
+
+[master 8e7ac41] chore: bump version to v0.1.14-dev
 ```
