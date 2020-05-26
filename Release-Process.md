@@ -36,9 +36,33 @@ This will allow team members to do any final review, wait for at least one appro
 then proceed to merge! 🙌🏽 :shipit: ✨ 
 
 ## Publish Release
+To publish a release make sure you have finished the [Prepare Release](https://github.com/lacework/go-sdk/wiki/Release-Process#prepare-release) section, and  
+that your local `master` branch includes the `Release vX.Y.Z` commit.
 ```
-make release-publish
+$ git log --oneline
+d9ef289 Release v0.1.13 (#116)
+...
 ```
+
+Now, proceed to execute the command `make release-publish` from the `master` branch,  
+this command will build cross-platform binaries, generate sha256sum hashes and create  
+a github tag like `v0.1.0`:
+```
+$ make release-publish
+...
+--> go-sdk: compressing target binaries
+--> go-sdk: generating sha256sum Hashes
+--> go-sdk: creating github tag: v0.1.13
+Total 0 (delta 0), reused 0 (delta 0)
+To github.com:lacework/go-sdk.git
+ * [new tag]         v0.1.13 -> v0.1.13
+--> go-sdk: go to https://github.com/lacework/go-sdk/releases/tag/v0.1.13 and upload all files from 'bin/'
+```
+
+Open the link provided by the command 👆🏽 and click "edit tag" to convert the tag into a  
+release, update the release title with the tag name and the description using the content  
+of the `RELEASE_NOTES.md`, finally, upload all files generated inside the `bin/` folder.
+
 ## Build and Publish Docker Images
 ```
 make release-containers
