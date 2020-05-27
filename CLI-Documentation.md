@@ -27,3 +27,32 @@ C:\> iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubus
 ```
 
 # Configuration
+
+The `lacework configure` command is the fastest way to set up your Lacework
+CLI installation. The command prompts you for three things:
+
+* `account`: Account subdomain of URL (i.e. `<ACCOUNT>.lacework.net`)
+* `api_key`: API Access Key
+* `api_secret`: API Access Secret
+
+>To create a set of API keys, log in to your Lacework account via WebUI and
+>navigate to Settings > API Keys and click + Create New. Enter a name for
+>the key and an optional description, then click Save. To get the secret key,
+>download the generated API key file.
+
+_**NOTE:** Use the argument `--json_file` to preload the downloaded API key file._
+
+The following example shows sample values. Replace them with your own.
+
+```bash
+$ lacework configure
+Account: example
+Access Key ID: EXAMPLE_1234567890ABCDE1EXAMPLE1EXAMPLE123456789EXAMPLE
+Secret Access Key: **********************************
+
+You are all set!
+```
+
+The result of this command is the generation of a file named `.lacework.toml`
+inside your home directory (`$HOME/.lacework.toml`) with a single profile
+named `default`.
