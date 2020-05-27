@@ -8,12 +8,11 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Configuration](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#configuration)
 * [Multiple Profiles](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#multiple-profiles)
 * [Environment Variables](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#environment-variables)
-* Basic Usage
-* Manage external integrations
+* [Manage External Integrations](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-external-integrations)
 * Inspect Lacework events
 * Manage compliance reports
 * View vulnerability reports and run on-demand scans
-* How to call Lacework's RestfulAPI directly
+* [How to call Lacework's RestfulAPI directly](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#raw-lacework-api)
 
 # Installation
 
@@ -110,3 +109,29 @@ operation of the Lacework CLI.
 |`LW_ACCOUNT="<account>"`|account subdomain of URL (i.e. `<ACCOUNT>.lacework.net`)|
 |`LW_API_KEY="<key>"`|access key id|
 |`LW_API_SECRET="<secret>"`|secret access key|
+
+# Manage External Integrations
+
+* List all integration in your account:
+```bash
+$ lacework integrations list
+```
+* Show details about a specific integration:
+```bash
+$ lacework integration show <int_guid>
+```
+* Create a new integration:
+```bash
+$ lacework integration create
+```
+* Delete a new integration:
+```bash
+$ lacework integration delete <int_guid>
+```
+
+# Raw Lacework API
+Use the `api` command to access raw Lacework's RestfulAPI, for example,
+to get details about a specific event:
+```bash
+$ lacework api get '/external/events/GetEventDetails?EVENT_ID=16700'
+```
