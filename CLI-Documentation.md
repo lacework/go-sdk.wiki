@@ -4,8 +4,8 @@ The Lacework Command Line Interface is a tool that helps you manage the
 Lacework cloud security platform. You can use it to manage compliance
 reports, external integrations, vulnerability scans, and other operations.
 
-* Installation
-* Configuration 
+* [Installation](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#installation)
+* [Configuration](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#configuration)
 * Basic Usage
 * Manage external integrations
 * Inspect Lacework events
