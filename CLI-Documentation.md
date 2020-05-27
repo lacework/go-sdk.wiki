@@ -6,6 +6,7 @@ reports, external integrations, vulnerability scans, and other operations.
 
 * [Installation](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#installation)
 * [Configuration](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#configuration)
+* [Multiple Profiles](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#multiple-profiles)
 * Basic Usage
 * Manage external integrations
 * Inspect Lacework events
@@ -56,3 +57,25 @@ You are all set!
 The result of this command is the generation of a file named `.lacework.toml`
 inside your home directory (`$HOME/.lacework.toml`) with a single profile
 named `default`.
+
+# Multiple Profiles
+You can add additional profiles that you can refer to with a name by specifying
+the `--profile` option. The following example creates a profile named `prod`.
+
+```bash
+$ lacework configure --profile prod
+Account: prod.example
+Access Key ID: PROD_1234567890ABCDE1EXAMPLE1EXAMPLE123456789EXAMPLE
+Secret Access Key: **********************************
+
+You are all set!
+```
+
+Then, when you run a command, you can specify a `--profile prod` and use the
+credentials and settings stored under that name.
+
+```bash
+$ lacework integration list --profile prod
+```
+
+If there is no `--profile` option, the CLI will default to the `default` profile.
