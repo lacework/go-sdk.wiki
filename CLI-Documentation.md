@@ -111,20 +111,27 @@ operation of the Lacework CLI.
 |`LW_API_SECRET="<secret>"`|secret access key|
 
 # Manage External Integrations
+The `lacework integration` command will help you manage the external integrations
+in your Lacework account.
 
-* List all integration in your account:
+To list all configured integrations in your account:
 ```bash
 $ lacework integrations list
 ```
-* Show details about a specific integration:
+
+To show details about a specific integration:
 ```bash
 $ lacework integration show <int_guid>
 ```
-* Create a new integration:
+
+To create a new integration:
 ```bash
 $ lacework integration create
 ```
-* Delete a new integration:
+_NOTE: This command will open an interactive prompt that will guide you through the
+creation of an integration._
+
+To delete an existing new integration:
 ```bash
 $ lacework integration delete <int_guid>
 ```
