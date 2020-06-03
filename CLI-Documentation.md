@@ -9,9 +9,9 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Multiple Profiles](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#multiple-profiles)
 * [Environment Variables](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#environment-variables)
 * [Manage External Integrations](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-external-integrations)
-* Inspect Lacework events
-* Manage compliance reports
-* View vulnerability reports and run on-demand scans
+* [Inspect Lacework Events](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#inspect-lacework-events)
+* Manage Compliance Reports
+* View Vulnerability Reports and Run On-demand Scans
 * [How to call Lacework's RestfulAPI directly](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#raw-lacework-api)
 
 # Installation
@@ -134,6 +134,21 @@ creation of an integration._
 To delete an existing new integration:
 ```bash
 $ lacework integration delete <int_guid>
+```
+
+# Inspect Lacework Events
+The command `lacework event` helps you do an initial discovery and analysis
+of events happening in your Lacework account.
+
+You can quickly see the list of all the events from the last 7 days in your account with
+its severity:
+```
+$ lacework events list
+```
+
+To drill into an event and show its details, use the command:
+```
+$ lacework event show <event_id>
 ```
 
 # Raw Lacework API
