@@ -7,6 +7,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Installation](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#installation)
 * [Configuration](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#configuration)
 * [Multiple Profiles](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#multiple-profiles)
+* [Output Formats](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#output-formats)
 * [Environment Variables](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#environment-variables)
 * [Manage External Integrations](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-external-integrations)
 * [Inspect Lacework Events](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#inspect-lacework-events)
@@ -79,6 +80,14 @@ $ lacework integration list --profile prod
 ```
 
 If there is no `--profile` option, the CLI will default to the `default` profile.
+
+# Output Formats
+The Lacework CLI supports the following output formats:
+
+* **Human-readable**: Default output that presents the information in a "human-readable" or
+"human-friendly" format, which is much easier to read, but not as useful for automation purposes.
+* **JSON**: To switch the output of any command to be formatted as a [JSON](https://www.json.org/) string,
+add the flag `--json`.
 
 # Environment Variables
 Default configuration parameters found in the `.lacework.toml` may also be 
