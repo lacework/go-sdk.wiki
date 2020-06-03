@@ -131,12 +131,12 @@ $ lacework integration delete <int_guid>
 
 # Raw Lacework API
 Use the `api` command to access raw Lacework's RestfulAPI, useful when there
-are no available CLI commands that match an API endpoint, or to troubleshoot
+are no available CLI commands that match an API endpoint or to troubleshoot
 the behavior of the CLI sub-commands. This is considered an advanced command.
 
 An example of an endpoint you can access that is not abstracted by the CLI is
 the `/external/integrations/schema/{TYPE}`, this API will return the integration
-schema for the integration type passed.
+schema for the passed integration type.
 
 To see the schema for the `AWS_CFG` integration type run:
 ```bash
