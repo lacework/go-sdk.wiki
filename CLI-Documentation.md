@@ -151,7 +151,7 @@ To drill into an event and show its details, use the command:
 $ lacework event show <event_id>
 ```
 
-# Manage Compliance Report
+# Manage Compliance Reports
 Compliance Reports run automatically within the Lacework platform on a regular basis,
 typically once a day. You can use the `lacework compliance` command to interact with
 the three major cloud providers we support, AWS, GCP, and Azure.
