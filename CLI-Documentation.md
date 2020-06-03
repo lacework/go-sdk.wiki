@@ -11,7 +11,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Manage External Integrations](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-external-integrations)
 * [Inspect Lacework Events](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#inspect-lacework-events)
 * [Manage Compliance Reports](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-compliance-reports)
-* View Vulnerability Reports and Run On-demand Scans
+* [View Vulnerability Reports and Run On-demand Scans](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#container-vulnerability-scanner)
 * [How to call Lacework's RestfulAPI directly](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#raw-lacework-api)
 
 # Installation
@@ -176,6 +176,48 @@ with the command `lacework integrations show <int_guid>`.
 
 **NOTE: You can view reports and run assessments for Azure with the sub-command
 `lacework compliance az`, and for GCP with the sub-command `lacework compliance gcp`.**
+
+# Container Vulnerability Scanner
+One common use case that we have seen with customers is the use of the Container
+Vulnerability Scanner. The command `lacework vulnerability` allows you to request
+on-demand vulnerability scans and to visualize reports from container images that
+have been scanned by, either the periodic scan mechanism from the platform or, a
+requested on-demand scan.
+
+_**NOTE:** Periodic vulnerability scans run approximately every hour._
+
+To view a report from a container image use the command:
+```
+$ lacework vulnerability report <sha256:hash>
+```
+
+> By default, this command treads the provided sha256 as image digest, when trying to
+> lookup a report by its image id provided the flag `--image_id`.
+
+You can extend the details of a vulnerability report by providing the `--details` flag.
+
+To request an on-demand vulnerability scan run the command:
+```
+$ lacework vulnerability scan run <registry> <repository> <tag|digest>
+```
+Where:
+* `<registry>` is the container registry where the container image has been published
+* `<repository>` is the repository name that contains the container image
+* `<tag|digest>` could be, either a tag or an image digest to scan (digest format: `sha256:1ee...1d3b`)
+
+Scans could take up to 15 minutes to return results, to verify the status of the scan
+and view the resulting report, use the command:
+```
+$ lacework vulnerability scan show <request_id>
+```
+
+When integrating these commands into your CI/CD pipeline, you could run the following
+command to request an on-demand vulnerability scan, wait for the scan to complete, and
+display the resulting report, all at once:
+```
+$ lacework vulnerability scan run <registry> <repository> <tag|digest> --poll --noninteractive
+```
+> The `--noninteractive` flag disables interactive progress bars. ⏲️
 
 # Raw Lacework API
 Use the `api` command to access raw Lacework's RestfulAPI, useful when there
