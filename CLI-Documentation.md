@@ -10,7 +10,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Environment Variables](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#environment-variables)
 * [Manage External Integrations](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-external-integrations)
 * [Inspect Lacework Events](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#inspect-lacework-events)
-* Manage Compliance Reports
+* [Manage Compliance Reports](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-compliance-reports)
 * View Vulnerability Reports and Run On-demand Scans
 * [How to call Lacework's RestfulAPI directly](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#raw-lacework-api)
 
@@ -150,6 +150,32 @@ To drill into an event and show its details, use the command:
 ```
 $ lacework event show <event_id>
 ```
+
+# Manage Compliance Report
+Compliance Reports run automatically within the Lacework platform on a regular basis,
+typically once a day. You can use the `lacework compliance` command to interact with
+the three major cloud providers we support, AWS, GCP, and Azure.
+
+To visualize a compliance report for an AWS account:
+```
+$ lacework compliance aws get-report <account_id>
+```
+
+You can extend the details of a compliance report by providing the `--details` flag,
+you can also download the report in PDF format by specifying the `--pdf-file <filename>`
+parameter.
+
+To run an ad-hoc compliance assessment use the command:
+```
+$ lacework compliance aws run-assessment <account_id>
+```
+
+To find out which AWS accounts are connected to you Lacework account, use the command
+`lacework integrations list --type AWS_CFG`, then virtualize the integration details
+with the command `lacework integrations show <int_guid>`.
+
+**NOTE: You can view reports and run assessments for Azure with the sub-command
+`lacework compliance az`, and for GCP with the sub-command `lacework compliance gcp`.**
 
 # Raw Lacework API
 Use the `api` command to access raw Lacework's RestfulAPI, useful when there
