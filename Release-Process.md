@@ -1,6 +1,6 @@
 The release process of this repository is very simple 🙌🏽, almost every step has been
-automated 💯, though releases must be triggered from the `master` branch,@ make sure
-that your are located in this branch and that it is up-to-date.
+automated 💯, though releases must be triggered from the `master` branch, make sure
+that you are located in this branch and that it is up-to-date.
 
 # Release it!
 To trigger a new release, run the command:
