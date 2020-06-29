@@ -208,7 +208,8 @@ $ lacework vulnerability report <sha256:hash>
 > By default, this command treads the provided sha256 as image digest, when trying to
 > lookup a report by its image id provided the flag `--image_id`.
 
-You can extend the details of a vulnerability report by providing the `--details` flag.
+You can extend the details of a vulnerability report by providing the `--details` flag,
+or, you can pass the `--fixable` flag to display only fixable vulnerabilities.
 
 To request an on-demand vulnerability scan run the command:
 ```
