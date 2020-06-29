@@ -155,6 +155,11 @@ its severity:
 $ lacework events list
 ```
 
+To specify a different time range pass the `--start` and `--end` flags:
+```
+$ lacework events list --start "2020-06-18T00:00:00Z" --end "2020-06-19T00:00:00Z"
+```
+
 To drill into an event and show its details, use the command:
 ```
 $ lacework event show <event_id>
