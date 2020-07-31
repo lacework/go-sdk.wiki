@@ -176,8 +176,7 @@ $ lacework compliance aws get-report <account_id>
 ```
 
 You can extend the details of a compliance report by providing the `--details` flag,
-you can also download the report in PDF format by specifying the `--pdf-file <filename>`
-parameter.
+you can also download the report in PDF format by specifying the `--pdf` flag.
 
 To run an ad-hoc compliance assessment use the command:
 ```
