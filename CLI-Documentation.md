@@ -206,17 +206,39 @@ with the command `lacework integrations show <int_guid>`.
 `lacework compliance az`, and for GCP with the sub-command `lacework compliance gcp`.**
 
 # Container Vulnerability Scanner
-One common use case that we have seen with customers is the use of the Container
-Vulnerability Scanner. The command `lacework vulnerability` allows you to request
-on-demand vulnerability scans and to visualize reports from container images that
-have been scanned by, either the periodic scan mechanism from the platform or, a
-requested on-demand scan.
+The Lacework Platform provides the capability to scan container images for vulnerabilities 
+at both build time and runtime. The Lacework CLI provides `lacework vulnerability 
+container` sub-command with a number of capabilities to retrieve data about container 
+vulnerability assessments designed for individuals or teams responsible for vulnerability 
+remediation relevant data to help with prioritization including the ability sort images 
+by repository, filter assessments by what is active in your environment, and filter by 
+severity. 
+
+Additionally, the CLI makes it easy to request on-demand scans of new images designed 
+for continuous integration (CI) pipelines. You can find more information on integrating 
+the Lacework CLI for container vulnerability scanning in CI pipelines [here](https://support.lacework.com/hc/en-us/articles/360052476154-Integrate-Lacework-APIs-with-Continuous-Integration-CI-Pipelines). 
+
+There is also a blog post on integrating Lacework with Jenkins CI which
+can be found [here.](https://www.lacework.com/running-with-jenkins/) 
 
 _**NOTE:** Periodic vulnerability scans run approximately every hour._
 
+To view all of the container vulnerability assessments for your Lacework account
+for the last 7 days (default):
+```
+lacework vulnerability container list-assessments
+```
+Additionally, you can filter results with the following flags:
+* `--active` will display only vulnerabilities that are active within your environment
+* `--fixable` will display only vulnerabilities with fixes
+* `--repository` will display assessments for the specific repository (Note: you may 
+pass this flag multiple times to filter on multiple repositories)
+* `--start` specify start of the time range in UTC (format: yyyy-MM-ddTHH:mm:ssZ)
+* `--end` specify end of the time range in UTC (format: yyyy-MM-ddTHH:mm:ssZ)
+
 To view a report from a container image use the command:
 ```
-$ lacework vulnerability report <sha256:hash>
+$ lacework vulnerability container show-assessment <sha256:hash>
 ```
 
 > By default, this command treads the provided sha256 as image digest, when trying to
@@ -230,7 +252,7 @@ Additionally, there are a couple more flags you can use to modify the output of 
 
 To request an on-demand vulnerability scan run the command:
 ```
-$ lacework vulnerability scan run <registry> <repository> <tag|digest>
+$ lacework vulnerability container scan run <registry> <repository> <tag|digest>
 ```
 Where:
 * `<registry>` is the container registry where the container image has been published
@@ -240,7 +262,7 @@ Where:
 Scans could take up to 15 minutes to return results, to verify the status of the scan
 and view the resulting report, use the command:
 ```
-$ lacework vulnerability scan show <request_id>
+$ lacework vulnerability container scan show <request_id>
 ```
 
 When integrating these commands into your CI/CD pipeline, you could run the following
