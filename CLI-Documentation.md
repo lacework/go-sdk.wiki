@@ -236,6 +236,11 @@ pass this flag multiple times to filter on multiple repositories)
 * `--start` specify start of the time range in UTC (format: yyyy-MM-ddTHH:mm:ssZ)
 * `--end` specify end of the time range in UTC (format: yyyy-MM-ddTHH:mm:ssZ)
 
+To view all of the containers active in your environment with vulnerabilities that have fixes:
+```
+lacework vulnerability container list-assessments --active --fixable
+```
+
 To view a report from a container image use the command:
 ```
 $ lacework vulnerability container show-assessment <sha256:hash>
@@ -269,7 +274,7 @@ When integrating these commands into your CI/CD pipeline, you could run the foll
 command to request an on-demand vulnerability scan, wait for the scan to complete, and
 display the resulting report, all at once:
 ```
-$ lacework vulnerability scan run <registry> <repository> <tag|digest> --poll --noninteractive
+$ lacework vulnerability container scan run <registry> <repository> <tag|digest> --poll --noninteractive
 ```
 > The `--noninteractive` flag disables interactive progress bars. ⏲️
 
