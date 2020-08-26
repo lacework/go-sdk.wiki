@@ -267,7 +267,7 @@ Where:
 Scans could take up to 15 minutes to return results, to verify the status of the scan
 and view the resulting report, use the command:
 ```
-$ lacework vulnerability container scan show <request_id>
+$ lacework vulnerability container scan-status <request_id>
 ```
 
 When integrating these commands into your CI/CD pipeline, you could run the following
