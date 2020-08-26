@@ -12,7 +12,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Manage External Integrations](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-external-integrations)
 * [Inspect Lacework Events](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#inspect-lacework-events)
 * [Manage Compliance Reports](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-compliance-reports)
-* [Container Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#container-vulnerability-scanner)
+* [Container Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#container-vulnerability-assessments)
 * [How to call Lacework's RestfulAPI directly](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#raw-lacework-api)
 
 # Installation
