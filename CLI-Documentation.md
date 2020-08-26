@@ -12,7 +12,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Manage External Integrations](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-external-integrations)
 * [Inspect Lacework Events](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#inspect-lacework-events)
 * [Manage Compliance Reports](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-compliance-reports)
-* [View Vulnerability Reports and Run On-demand Scans](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#container-vulnerability-scanner)
+* [Container Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#container-vulnerability-scanner)
 * [How to call Lacework's RestfulAPI directly](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#raw-lacework-api)
 
 # Installation
@@ -205,14 +205,14 @@ with the command `lacework integrations show <int_guid>`.
 **NOTE: You can view reports and run assessments for Azure with the sub-command
 `lacework compliance az`, and for GCP with the sub-command `lacework compliance gcp`.**
 
-# Container Vulnerability Scanner
+# Container Vulnerability Assessments
 The Lacework Platform provides the capability to scan container images for vulnerabilities 
 at both build time and runtime. The Lacework CLI provides `lacework vulnerability 
 container` sub-command with a number of capabilities to retrieve data about container 
 vulnerability assessments designed for individuals or teams responsible for vulnerability 
 remediation relevant data to help with prioritization including the ability sort images 
 by repository, filter assessments by what is active in your environment, and filter by 
-severity. 
+what vulnerabilities have fixes. 
 
 Additionally, the CLI makes it easy to request on-demand scans of new images designed 
 for continuous integration (CI) pipelines. You can find more information on integrating 
