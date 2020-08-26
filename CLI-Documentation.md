@@ -209,10 +209,10 @@ with the command `lacework integrations show <int_guid>`.
 The Lacework Platform provides the capability to scan container images for vulnerabilities 
 at both build time and runtime. The Lacework CLI provides `lacework vulnerability 
 container` sub-command with a number of capabilities to retrieve data about container 
-vulnerability assessments designed for individuals or teams responsible for vulnerability 
-remediation relevant data to help with prioritization including the ability sort images 
-by repository, filter assessments by what is active in your environment, and filter by 
-what vulnerabilities have fixes. 
+vulnerability assessments, which is designed for individuals or teams responsible for 
+tracking and remediating vulnerabilities by providing relevant data to help with 
+prioritization through the ability to sort assessments by what is actively running in 
+the environment, and by filtering on vulnerabilities that have fixes. 
 
 Additionally, the CLI makes it easy to request on-demand scans of new images designed 
 for continuous integration (CI) pipelines. You can find more information on integrating 
