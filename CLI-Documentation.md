@@ -13,6 +13,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Inspect Lacework Events](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#inspect-lacework-events)
 * [Manage Compliance Reports](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-compliance-reports)
 * [Container Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#container-vulnerability-assessments)
+* [Host Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#host-vulnerability-assessments)
 * [How to call Lacework's RestfulAPI directly](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#raw-lacework-api)
 
 # Installation
@@ -277,6 +278,67 @@ display the resulting report, all at once:
 $ lacework vulnerability container scan run <registry> <repository> <tag|digest> --poll --noninteractive
 ```
 > The `--noninteractive` flag disables interactive progress bars. ⏲️
+
+# Host Vulnerability Assessments
+Lacework provides the ability to assess, identify, and report vulnerabilities found 
+on Linux hosts within your environment. This means you can identify and take action 
+on software vulnerabilities in your VMs and manage that risk proactively.
+
+The Lacework CLI provides the `lacework vulnerability host` command to retrieve data
+on host vulnerability assessments with the intention of providing fast, accurate, and 
+actionable data via Lacework's APIs. This includes the ability to list all CVEs found 
+on hosts in your environment, search for hosts in your environment that have a specific
+CVE, report on the assessment for a specific host, and the ability to submit a `manifest.json`
+for on-demand scanning for vulnerabilities.
+
+To list the CVEs found in the hosts in your environment:
+```
+$ lacework vulnerability host list-cves
+```
+
+Additionally, you can filter results with the following flags:
+* `--active` will display only vulnerabilities that are active within your environment
+* `--fixable` will display only vulnerabilities with fixes
+* `--packages` show a list of packages with CVE count
+
+To list the hosts that contain a specified CVE id in your environment:
+```
+$ lacework vulnerability host list-hosts <cve_id> [flags]
+```
+Additionally, you can filter results with the following flags:
+* `--online` only show hosts that are online
+* `--offline` only show hosts that are offline
+
+To request an on-demand host vulnerability assessment of your software packages in
+a package manifest:
+```
+Simple usage:
+
+    $ lacework vulnerability host scan-pkg-manifest '{
+        "os_pkg_info_list": [
+            {
+                "os":"Ubuntu",
+                "os_ver":"18.04",
+                "pkg": "openssl",
+                "pkg_ver": "1.1.1-1ubuntu2.1~18.04.5"
+            }
+        ]
+    }'
+```
+> NOTE:
+> - Only packages managed by a package manager for supported OS's are reported.
+> - Calls to this operation are rate limited to 10 calls per hour, per access key.
+> - This operation is limited to 1k of packages per payload. If you require a payload
+   larger than 1k, you must make multiple requests.
+
+To show results of a host vulnerability assessment:
+```
+$ lacework vulnerability host show-assessment <machine_id> [flags]
+```
+Additionally, you can filter results with the following flags:
+* `--active` will display only vulnerabilities that are active within your environment
+* `--fixable` will display only vulnerabilities with fixes
+* `--packages` show a list of packages with CVE count
 
 # Raw Lacework API
 Use the `api` command to access raw Lacework's RestfulAPI, useful when there
