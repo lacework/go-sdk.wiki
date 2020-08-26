@@ -208,7 +208,7 @@ with the command `lacework integrations show <int_guid>`.
 
 # Container Vulnerability Assessments
 The Lacework Platform provides the capability to scan container images for vulnerabilities 
-at both build time and runtime. The Lacework CLI provides `lacework vulnerability 
+at both build time and runtime. The Lacework CLI provides the `lacework vulnerability 
 container` sub-command with a number of capabilities to retrieve data about container 
 vulnerability assessments, which is designed for individuals or teams responsible for 
 tracking and remediating vulnerabilities by providing relevant data to help with 
@@ -227,7 +227,7 @@ _**NOTE:** Periodic vulnerability scans run approximately every hour._
 To view all of the container vulnerability assessments for your Lacework account
 for the last 7 days (default):
 ```
-lacework vulnerability container list-assessments
+$ lacework vulnerability container list-assessments
 ```
 Additionally, you can filter results with the following flags:
 * `--active` will display only vulnerabilities that are active within your environment
@@ -239,24 +239,25 @@ pass this flag multiple times to filter on multiple repositories)
 
 To view all of the containers active in your environment with vulnerabilities that have fixes:
 ```
-lacework vulnerability container list-assessments --active --fixable
+$ lacework vulnerability container list-assessments --active --fixable
 ```
 
-To view a report from a container image use the command:
+To view a specific container vulnerability assessment use the command:
 ```
 $ lacework vulnerability container show-assessment <sha256:hash>
 ```
 
-> By default, this command treads the provided sha256 as image digest, when trying to
-> lookup a report by its image id provided the flag `--image_id`.
+> By default, this command expects a sha256 image digest or tag. To lookup an
+> assessment by its image id, use the flag '--image_id' followed by the sha256
+> image id.
 
-You can extend the details of a vulnerability report by providing the flag `--details`.
+You can extend the details of a vulnerability assessment by providing the flag `--details`.
 
-Additionally, there are a couple more flags you can use to modify the output of a report:
+Additionally, there are a couple more flags you can use to modify the output the assessment:
 * `--fixable` will display only fixable vulnerabilities
-* `--packages` modify the report format to show a list of packages with CVE count
+* `--packages` modify the output format to show a list of packages with CVE count
 
-To request an on-demand vulnerability scan run the command:
+To request an on-demand container vulnerability scan run the command:
 ```
 $ lacework vulnerability container scan run <registry> <repository> <tag|digest>
 ```
@@ -265,15 +266,15 @@ Where:
 * `<repository>` is the repository name that contains the container image
 * `<tag|digest>` could be, either a tag or an image digest to scan (digest format: `sha256:1ee...1d3b`)
 
-Scans could take up to 15 minutes to return results, to verify the status of the scan
-and view the resulting report, use the command:
+Scans can take up to 15 minutes to return results, to verify the status of the container 
+vulnerability scan and view the assessment results, use the command:
 ```
 $ lacework vulnerability container scan-status <request_id>
 ```
 
-When integrating these commands into your CI/CD pipeline, you could run the following
-command to request an on-demand vulnerability scan, wait for the scan to complete, and
-display the resulting report, all at once:
+The following is an example of integrating the `lacework vulnerability container` command into a 
+CI pipeline. The specific example requests an on-demand container vulnerability scan and waits
+for the scan to complete (results will be displayed in the terminal):
 ```
 $ lacework vulnerability container scan run <registry> <repository> <tag|digest> --poll --noninteractive
 ```
@@ -288,8 +289,8 @@ The Lacework CLI provides the `lacework vulnerability host` command to retrieve 
 on host vulnerability assessments with the intention of providing fast, accurate, and 
 actionable data via Lacework's APIs. This includes the ability to list all CVEs found 
 on hosts in your environment, search for hosts in your environment that have a specific
-CVE, report on the assessment for a specific host, and the ability to submit a `manifest.json`
-for on-demand scanning for vulnerabilities.
+CVE, show the assessment for a specific host, and the ability to submit a `package-manifest.json`
+for on-demand scanning of vulnerabilities.
 
 To list the CVEs found in the hosts in your environment:
 ```
@@ -299,31 +300,29 @@ $ lacework vulnerability host list-cves
 Additionally, you can filter results with the following flags:
 * `--active` will display only vulnerabilities that are active within your environment
 * `--fixable` will display only vulnerabilities with fixes
-* `--packages` show a list of packages with CVE count
+* `--packages` modify the output format to show a list of packages with CVE count
 
-To list the hosts that contain a specified CVE id in your environment:
+To list the hosts that contain a specific CVE in your environment:
 ```
-$ lacework vulnerability host list-hosts <cve_id> [flags]
+$ lacework vulnerability host list-hosts <cve_id>
 ```
 Additionally, you can filter results with the following flags:
 * `--online` only show hosts that are online
 * `--offline` only show hosts that are offline
 
-To request an on-demand host vulnerability assessment of your software packages in
-a package manifest:
+To request an on-demand host vulnerability assessment of your software packages 
+to determine if the packages contain any common vulnerabilities and exposures:
 ```
-Simple usage:
-
-    $ lacework vulnerability host scan-pkg-manifest '{
-        "os_pkg_info_list": [
-            {
-                "os":"Ubuntu",
-                "os_ver":"18.04",
-                "pkg": "openssl",
-                "pkg_ver": "1.1.1-1ubuntu2.1~18.04.5"
-            }
-        ]
-    }'
+$ lacework vulnerability host scan-pkg-manifest '{
+    "os_pkg_info_list": [
+        {
+            "os":"Ubuntu",
+            "os_ver":"18.04",
+            "pkg": "openssl",
+            "pkg_ver": "1.1.1-1ubuntu2.1~18.04.5"
+        }
+    ]
+}'
 ```
 > NOTE:
 > - Only packages managed by a package manager for supported OS's are reported.
@@ -331,14 +330,14 @@ Simple usage:
 > - This operation is limited to 1k of packages per payload. If you require a payload
    larger than 1k, you must make multiple requests.
 
-To show results of a host vulnerability assessment:
+To show the results of a host vulnerability assessment:
 ```
-$ lacework vulnerability host show-assessment <machine_id> [flags]
+$ lacework vulnerability host show-assessment <machine_id>
 ```
 Additionally, you can filter results with the following flags:
 * `--active` will display only vulnerabilities that are active within your environment
 * `--fixable` will display only vulnerabilities with fixes
-* `--packages` show a list of packages with CVE count
+* `--packages` modify the output format to show a list of packages with CVE count
 
 # Raw Lacework API
 Use the `api` command to access raw Lacework's RestfulAPI, useful when there
