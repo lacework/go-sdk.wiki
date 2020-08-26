@@ -150,19 +150,34 @@ The command `lacework event` helps you do an initial discovery and analysis
 of events happening in your Lacework account.
 
 You can quickly see the list of all the events from the last 7 days in your account with
-its severity:
+their severity:
 ```
 $ lacework events list
 ```
 
-To specify a different time range pass the `--start` and `--end` flags:
+There are three different options to filter results by time periods:
+1. Specify a start time with the flag `--start`
+2. Specify both, start and end times with the flags `--start` and `--end`
+3. Filter on a specific number of days with the flag `--days`
+
+For example, to show all events from the past day:
 ```
-$ lacework events list --start "2020-06-18T00:00:00Z" --end "2020-06-19T00:00:00Z"
+$ lacework events list --days 1
+```
+
+To show all the events from a specific start time that has severity medium and above (Critical, High, and Medium):
+```
+$ lacework events list --start 2020-08-26T23:28:29Z --severity medium
 ```
 
 To drill into an event and show its details, use the command:
 ```
 $ lacework event show <event_id>
+```
+
+To open an event in the Lacework Console for further investigation:
+```
+$ lacework event open <event_id>
 ```
 
 # Manage Compliance Reports
