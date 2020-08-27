@@ -10,7 +10,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Output Formats](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#output-formats)
 * [Environment Variables](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#environment-variables)
 * [Manage External Integrations](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-external-integrations)
-* [Inspect Lacework Events](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#inspect-lacework-events)
+* [Lacework Event Insights](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#lacework-event-insights)
 * [Manage Compliance Reports](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-compliance-reports)
 * [Container Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#container-vulnerability-assessments)
 * [Host Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#host-vulnerability-assessments)
@@ -146,7 +146,7 @@ To delete an existing new integration:
 $ lacework integration delete <int_guid>
 ```
 
-# Inspect Lacework Events
+# Lacework Event Insights
 The command `lacework event` helps you do an initial discovery and analysis
 of events happening in your Lacework account.
 
