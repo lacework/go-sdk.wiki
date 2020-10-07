@@ -117,8 +117,8 @@ operation of the Lacework CLI.
 |`LW_NONINTERACTIVE=1`|disable interactive progress bars (i.e. spinners)|
 |`LW_PROFILE="<name>"`|switch between profiles configured at `~/.lacework.toml`|
 |`LW_ACCOUNT="<account>"`|account subdomain of URL (i.e. `<ACCOUNT>.lacework.net`)|
-|`LW_API_KEY="<key>"`|access key id|
-|`LW_API_SECRET="<secret>"`|secret access key|
+|`LW_API_KEY="<key>"`|API access key id|
+|`LW_API_SECRET="<secret>"`|API secret access key|
 
 # Manage External Integrations
 The `lacework integration` command will help you manage the external integrations
@@ -134,17 +134,19 @@ To show details about a specific integration:
 $ lacework integration show <int_guid>
 ```
 
+To delete an existing integration:
+```bash
+$ lacework integration delete <int_guid>
+```
+
 To create a new integration:
 ```bash
 $ lacework integration create
 ```
-_NOTE: This command will open an interactive prompt that will guide you through the
+_**NOTE:** This command will open an interactive prompt that will guide you through the
 creation of an integration._
 
-To delete an existing new integration:
-```bash
-$ lacework integration delete <int_guid>
-```
+![Create Slack Alert Channel](https://techally-artifacts.s3-us-west-2.amazonaws.com/github-go-sdk-imgs/lacework_integration_create_slack_channel.gif)
 
 # Lacework Event Insights
 The command `lacework event` helps you do an initial discovery and analysis
@@ -329,6 +331,18 @@ $ lacework vulnerability host scan-pkg-manifest '{
 > - Calls to this operation are rate limited to 10 calls per hour, per access key.
 > - This operation is limited to 1k of packages per payload. If you require a payload
    larger than 1k, you must make multiple requests.
+
+To generates a package-manifest formatted for usage with the Lacework scan
+package-manifest API:
+```
+$ lacework vulnerability host generate-pkg-manifest
+```
+
+To automatically generate a package-manifest from the localhost and send it directly
+to the Lacework API:
+```
+$ lacework vulnerability host scan-pkg-manifest --local
+```
 
 To show the results of a host vulnerability assessment:
 ```
