@@ -1,4 +1,4 @@
 🆕 [Latest Release](https://github.com/lacework/go-sdk/releases)  
 🔧 [Release Process](https://github.com/lacework/go-sdk/wiki/Release-Process)  
 💻 [CLI Documentation](https://github.com/lacework/go-sdk/wiki/CLI-Documentation)  
-🐳 [CLI Docker Containers](https://hub.docker.com/r/techallylw/lacework-cli)  
+🐳 [CLI Docker Containers](https://hub.docker.com/r/lacework/lacework-cli)  
