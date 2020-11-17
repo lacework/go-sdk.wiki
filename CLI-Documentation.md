@@ -307,9 +307,7 @@ of the assessment:
 * `--html` will generate a vulnerability assessment in HTML format
 
 ## Generate Static HTML Vulnerability Assessment
-With the purpose to help developers have clear, actionable insights to understand vulnerabilities
-so they can remediate, the Lacework CLI has the ability to generate static HTML files of container
-vulnerability assessments.
+To provide developers with clear, actionable, insights to understand and remediate vulnerabilities, the Lacework CLI has the ability to generate static HTML files of container vulnerability assessments.
 
 Use the flag `--html` in the following commands:
 * `lacework vulnerability container scan`
