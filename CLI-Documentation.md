@@ -236,8 +236,8 @@ prioritization through the ability to sort assessments by what is actively runni
 the environment, and by filtering on vulnerabilities that have fixes. 
 
 Additionally, the CLI makes it easy to request on-demand scans of new images designed
-for continuous integration (CI) pipelines. You can find more information on integrating
-the Lacework CLI for container vulnerability scanning in CI pipelines [here](https://support.lacework.com/hc/en-us/articles/360052476154-Integrate-Lacework-APIs-with-Continuous-Integration-CI-Pipelines). 
+for continuous integration (CI) pipelines. You can find more information on [Integrating
+ the Lacework CLI with Continuous Integration (CI) Pipelines](https://support.lacework.com/hc/en-us/articles/360052476154-Integrate-Lacework-APIs-with-Continuous-Integration-CI-Pipelines). 
 
 There is also a blog post on [Integrating Lacework with Jenkins CI](https://www.lacework.com/running-with-jenkins/).
 
@@ -305,6 +305,21 @@ of the assessment:
 * `--fixable` will display only fixable vulnerabilities
 * `--packages` modify the output format to show a list of packages with CVE count
 * `--html` will generate a vulnerability assessment in HTML format
+
+## Generate Static HTML Vulnerability Assessment
+With the purpose to help developers have clear, actionable insights to understand vulnerabilities
+so they can remediate, the Lacework CLI has the ability to generate static HTML files of container
+vulnerability assessments.
+
+Use the flag `--html` in the following commands:
+* `lacework vulnerability container scan`
+* `lacework vulnerability container scan-status`
+* `lacework vulnerability container show-assessment`
+
+The result is a standalone HTML file that can be downloaded and shared with other teams without
+additional artifacts, it looks exactly like the Lacework Console! 🖥️
+
+![](https://user-images.githubusercontent.com/5712253/98820921-149cb380-23ec-11eb-9a98-2815c5261bad.png)
 
 # Host Vulnerability Assessments
 Lacework provides the ability to assess, identify, and report vulnerabilities found 
