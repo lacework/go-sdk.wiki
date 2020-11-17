@@ -85,6 +85,12 @@ If there is no `--profile` option, the CLI will default to the `default` profile
 To list all available profiles configured in the workstation use:
 ```
 $ lacework configure list
+    PROFILE   |    ACCOUNT    |                         API KEY                          |            API SECRET
+--------------+---------------+----------------------------------------------------------+------------------------------------
+    prod      | prod-account  | PRODACCT_0C66EF03A0694E16D3203E553C9B13E36E39239FB0FCEBF | *****************************8520
+    qa1       | qa1-account   | QA1ACCOT_038B1395C1B5B9BD1C5DEA849DF62FCB95D7697C58C4942 | *****************************9ad8
+    qa2       | qa2-account   | QA2ACCOT_0362BF5146FBE18A9CD0AB0259FBEE912EBB1A429A0A213 | *****************************a3cb
+  > default   | dev-account   | DEVACCOT_03C8910D0BDCDBD2AFD4355A1C5284104AAA2AE5253938C | *****************************98f1
 ```
 
 # Output Formats
