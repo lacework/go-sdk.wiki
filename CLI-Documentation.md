@@ -38,7 +38,7 @@ CLI installation. The command prompts you for three things:
 * `api_key`: API Access Key
 * `api_secret`: API Access Secret
 
->To create a set of API keys, log in to your Lacework account via WebUI and
+>To create an API access key, log in to your Lacework account via WebUI and
 >navigate to Settings > API Keys and click + Create New. Enter a name for
 >the key and an optional description, then click Save. To get the secret key,
 >download the generated API key file.
@@ -82,6 +82,11 @@ $ lacework integration list --profile prod
 
 If there is no `--profile` option, the CLI will default to the `default` profile.
 
+To list all available profiles configured in the workstation use:
+```
+$ lacework configure list
+```
+
 # Output Formats
 The Lacework CLI supports the following output formats:
 
@@ -89,6 +94,12 @@ The Lacework CLI supports the following output formats:
 "human-friendly" format, which is much easier to read, but not as useful for automation purposes.
 * **JSON**: To switch the output of any command to be formatted as a [JSON](https://www.json.org/) string,
 add the flag `--json`.
+
+There are a few specific commands that have additional formats available:
+* **PDF**: For compliance reports, it is possible to download a report in PDF format by adding the
+flag `--pdf`. (`lacework compliance [provider] get-report`)
+* **HTML**: For container vulnerability assessments, use the `--html` flag to render the assessment
+results in HTML format. (`lacework vulnerability container`)
 
 # Environment Variables
 Default configuration parameters found in the `.lacework.toml` may also be 
@@ -101,7 +112,7 @@ $ export LW_API_KEY="<YOUR_API_KEY>"
 $ export LW_API_SECRET="<YOUR_API_SECRET>"
 ```
 
-To override the profile to use:
+To switch to a different profile permanently in your current terminal:
 ```
 $ export LW_PROFILE=prod
 ```
@@ -119,6 +130,7 @@ operation of the Lacework CLI.
 |`LW_ACCOUNT="<account>"`|account subdomain of URL (i.e. `<ACCOUNT>.lacework.net`)|
 |`LW_API_KEY="<key>"`|API access key id|
 |`LW_API_SECRET="<secret>"`|API secret access key|
+|`LW_UPDATES_DISABLE=1`|avoid checking for new updates|
 
 # Manage External Integrations
 The `lacework integration` command will help you manage the external integrations
@@ -217,12 +229,11 @@ tracking and remediating vulnerabilities by providing relevant data to help with
 prioritization through the ability to sort assessments by what is actively running in 
 the environment, and by filtering on vulnerabilities that have fixes. 
 
-Additionally, the CLI makes it easy to request on-demand scans of new images designed 
-for continuous integration (CI) pipelines. You can find more information on integrating 
+Additionally, the CLI makes it easy to request on-demand scans of new images designed
+for continuous integration (CI) pipelines. You can find more information on integrating
 the Lacework CLI for container vulnerability scanning in CI pipelines [here](https://support.lacework.com/hc/en-us/articles/360052476154-Integrate-Lacework-APIs-with-Continuous-Integration-CI-Pipelines). 
 
-There is also a blog post on integrating Lacework with Jenkins CI which
-can be found [here.](https://www.lacework.com/running-with-jenkins/) 
+There is also a blog post on [Integrating Lacework with Jenkins CI](https://www.lacework.com/running-with-jenkins/).
 
 _**NOTE:** Periodic vulnerability scans run approximately every hour._
 
@@ -236,8 +247,8 @@ Additionally, you can filter results with the following flags:
 * `--fixable` will display only vulnerabilities with fixes
 * `--repository` will display assessments for the specific repository (Note: you may 
 pass this flag multiple times to filter on multiple repositories)
-* `--start` specify start of the time range in UTC (format: yyyy-MM-ddTHH:mm:ssZ)
-* `--end` specify end of the time range in UTC (format: yyyy-MM-ddTHH:mm:ssZ)
+* `--start` specify the start of the time range in UTC (format: yyyy-MM-ddTHH:mm:ssZ)
+* `--end` specify the end of the time range in UTC (format: yyyy-MM-ddTHH:mm:ssZ)
 
 To view all of the containers active in your environment with vulnerabilities that have fixes:
 ```
@@ -250,14 +261,15 @@ $ lacework vulnerability container show-assessment <sha256:hash>
 ```
 
 > By default, this command expects a sha256 image digest or tag. To lookup an
-> assessment by its image id, use the flag '--image_id' followed by the sha256
+> assessment by its image id, use the flag `--image_id` followed by the sha256
 > image id.
 
 You can extend the details of a vulnerability assessment by providing the flag `--details`.
 
-Additionally, there are a couple more flags you can use to modify the output the assessment:
+Additionally, there are a few more flags you can use to modify the output of the assessment:
 * `--fixable` will display only fixable vulnerabilities
 * `--packages` modify the output format to show a list of packages with CVE count
+* `--html` will generate a vulnerability assessment in HTML format
 
 To request an on-demand container vulnerability scan run the command:
 ```
@@ -281,6 +293,12 @@ for the scan to complete (results will be displayed in the terminal):
 $ lacework vulnerability container scan run <registry> <repository> <tag|digest> --poll --noninteractive
 ```
 > The `--noninteractive` flag disables interactive progress bars. ⏲️
+
+When the flag `--poll` is specified, there are a few other flags you can use to modify the output
+of the assessment:
+* `--fixable` will display only fixable vulnerabilities
+* `--packages` modify the output format to show a list of packages with CVE count
+* `--html` will generate a vulnerability assessment in HTML format
 
 # Host Vulnerability Assessments
 Lacework provides the ability to assess, identify, and report vulnerabilities found 
@@ -339,7 +357,7 @@ $ lacework vulnerability host generate-pkg-manifest
 ```
 
 To automatically generate a package-manifest from the localhost and send it directly
-to the Lacework API:
+to the Lacework scan package-manifest API:
 ```
 $ lacework vulnerability host scan-pkg-manifest --local
 ```
