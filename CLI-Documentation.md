@@ -10,6 +10,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Output Formats](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#output-formats)
 * [Environment Variables](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#environment-variables)
 * [Manage External Integrations](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-external-integrations)
+* [Manage Agent Access Tokens](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-agent-access-tokens)
 * [Lacework Event Insights](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#lacework-event-insights)
 * [Manage Compliance Reports](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-compliance-reports)
 * [Container Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#container-vulnerability-assessments)
@@ -165,6 +166,53 @@ _**NOTE:** This command will open an interactive prompt that will guide you thro
 creation of an integration._
 
 ![Create Slack Alert Channel](https://techally-artifacts.s3-us-west-2.amazonaws.com/github-go-sdk-imgs/lacework_integration_create_slack_channel.gif)
+
+# Manage Agent Access Tokens
+
+The Lacework agent runs on [most Linux distributions](https://support.lacework.com/hc/en-us/articles/360005230014-Supported-Operating-Systems).
+To connect to the Lacework platform, Lacework agents require an agent access token. Use the
+command `lacework agent token` to manage the agent access tokens in your Lacework account.
+
+To list all agent access tokens:
+```
+$ lacework agent token list
+```
+
+**IMPORTANT:** Agent tokens should be treated as secret and not published. A token uniquely
+identifies a Lacework customer. If you suspect your token has been publicly exposed or
+compromised, generate a new token, update the new token on all machines using the old token.
+When complete, the old token can safely be disabled without interrupting Lacework services.
+
+To create a new agent access token:
+```
+$ lacework agent token create <name> [description]
+```
+**NOTE:** The `[description]` is an optional argument.
+
+You can use the agent token name to logically separate your deployments, for example, by
+environment types (QA, Dev, etc.) or system types (CentOS, RHEL, etc.).
+
+To show details about an agent access token:
+```
+$ lacework agent token create <token>
+```
+
+**WARNING:** By design, agent tokens cannot be deleted.
+
+To disable an agent access token:
+```
+$ lacework agent token update <token> --disable
+```
+
+To enable an agent access token:
+```
+$ lacework agent token update <token> --enable
+```
+
+You can also update the name and/or description of any agent access token with the command:
+```
+$ lacework agent token update <token> --name dev --description "k8s deployment for dev env"
+```
 
 # Lacework Event Insights
 The command `lacework event` helps you do an initial discovery and analysis
