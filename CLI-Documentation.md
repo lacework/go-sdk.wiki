@@ -206,6 +206,11 @@ Compliance Reports run automatically within the Lacework platform on a regular b
 typically once a day. You can use the `lacework compliance` command to interact with
 the three major cloud providers we support, AWS, Google Cloud, and Azure Cloud.
 
+To list all AWS accounts configured in your account:
+```
+$ lacework compliance aws list-accounts
+```
+
 To visualize a compliance report for an AWS account:
 ```
 $ lacework compliance aws get-report <account_id>
@@ -219,13 +224,9 @@ To run an ad-hoc compliance assessment use the command:
 $ lacework compliance aws run-assessment <account_id>
 ```
 
-To find out which AWS accounts are connected to you Lacework account, use the command
-`lacework integrations list --type AWS_CFG`, then virtualize the integration details
-with the command `lacework integrations show <int_guid>`.
-
 **NOTE: You can view reports and run assessments for Azure Cloud with the sub-command
 `lacework compliance azure`, and for Google Cloud with the sub-command `lacework compliance
-gcp`.**
+google`.**
 
 # Container Vulnerability Assessments
 The Lacework Platform provides the capability to scan container images for vulnerabilities 
