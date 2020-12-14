@@ -1,6 +1,6 @@
-The release process of this repository is very simple 🙌🏽, almost every step has been
-automated 💯, though releases must be triggered from the `master` branch, make sure
-that you are located in this branch and that it is up-to-date.
+The release process of this repository is straightforward 🙌🏽 . Almost every step has been
+automated 💯, releases must be triggered from the `master` branch, make sure
+that you are located in this branch and that the branch is up-to-date.
 
 # Release it!
 To trigger a new release, run the command:
@@ -20,16 +20,16 @@ To github.com:lacework/go-sdk.git
 --> go-sdk: Follow the above url and open a pull request
 ```
 
->This make command automatically generates the release notes at `RELEASE_NOTES.md`,  
->updates the `CHANGELOG.md` and updates the `VERSION` file to have the `-release`
+>This `make` command automatically generates the release notes at `RELEASE_NOTES.md`,  
+>it updates the `CHANGELOG.md` and updates the `VERSION` file to clear the `-dev`
 >tag.
 
-This step requires human intervention to update and add relevant documentation to  
-the release notes, look at previous releases for guidance:  
+The next step requires human intervention, make sure to update and add relevant
+documentation to the release notes, look at previous releases for guidance:  
 - https://github.com/lacework/go-sdk/releases 💯 ⭐ 📝 
 
-Once you've finished updating and polishing the release notes and changelog, open a  
-Pull Request (PR) by following the URL:
+Once you've finished updating and polishing the release notes, open a Pull Request
+(PR) by following the URL:
 * https://github.com/lacework/go-sdk/pull/new/release
 
 Use the content of the `RELEASE_NOTES.md` as the description of the PR. Here is an  
