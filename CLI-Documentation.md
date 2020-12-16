@@ -133,6 +133,7 @@ operation of the Lacework CLI.
 |`LW_DEBUG=1`|turn on debug logging|
 |`LW_JSON=1`|switch commands output from human-readable to JSON format|
 |`LW_NONINTERACTIVE=1`|disable interactive progress bars (i.e. spinners)|
+|`LW_UPDATES_DISABLE=1`|disable daily version checks|
 |`LW_PROFILE="<name>"`|switch between profiles configured at `~/.lacework.toml`|
 |`LW_ACCOUNT="<account>"`|account subdomain of URL (i.e. `<ACCOUNT>.lacework.net`)|
 |`LW_API_KEY="<key>"`|API access key id|
