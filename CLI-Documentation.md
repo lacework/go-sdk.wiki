@@ -138,7 +138,6 @@ operation of the Lacework CLI.
 |`LW_ACCOUNT="<account>"`|account subdomain of URL (i.e. `<ACCOUNT>.lacework.net`)|
 |`LW_API_KEY="<key>"`|API access key id|
 |`LW_API_SECRET="<secret>"`|API secret access key|
-|`LW_UPDATES_DISABLE=1`|avoid checking for new updates|
 
 # Manage External Integrations
 The `lacework integration` command will help you manage the external integrations
