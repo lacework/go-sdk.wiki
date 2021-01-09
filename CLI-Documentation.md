@@ -10,7 +10,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Output Formats](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#output-formats)
 * [Environment Variables](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#environment-variables)
 * [Manage External Integrations](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-external-integrations)
-* [Manage Agent Access Tokens](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-agent-access-tokens)
+* [Agent Management](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#agent-management)
 * [Lacework Event Insights](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#lacework-event-insights)
 * [Manage Compliance Reports](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-compliance-reports)
 * [Container Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#container-vulnerability-assessments)
@@ -167,11 +167,32 @@ creation of an integration._
 
 ![Create Slack Alert Channel](https://techally-artifacts.s3-us-west-2.amazonaws.com/github-go-sdk-imgs/lacework_integration_create_slack_channel.gif)
 
-# Manage Agent Access Tokens
+# Agent Management
 
-The Lacework agent runs on [most Linux distributions](https://support.lacework.com/hc/en-us/articles/360005230014-Supported-Operating-Systems).
-To connect to the Lacework platform, Lacework agents require an agent access token. Use the
-command `lacework agent token` to manage the agent access tokens in your Lacework account.
+To analyze application, host, and user behavior, Lacework uses a lightweight agent,
+which securely forwards collected metadata to the Lacework platform for analysis. The
+agent requires minimal system resources and runs on [most Linux distributions](https://support.lacework.com/hc/en-us/articles/360005230014-Supported-Operating-Systems).
+
+Use the command `lacework agent install <[user@]host>` for single-host installation of the Lacework
+agent via Secure Shell (SSH). When this command is executed without any additional flag, an interactive
+prompt will be launched to help gather the necessary authentication information to access the remote host.
+
+To authenticate to the remote host with a username and password.
+```
+$ lacework agent install <host> --ssh_username <your-user> --ssh_password <secret>
+```
+
+To authenticate to the remote host with an identity file instead.
+```
+$ lacework agent install <user@host> -i /path/to/your/key
+```
+
+![lacework-cli-agent-install-release](https://user-images.githubusercontent.com/5712253/103636405-26d83100-4f07-11eb-8bcf-0784a5abd8af.gif)
+
+To provide an agent access token of your choice, use the command `lacework agent token list`,
+select a token and pass it to the `--token` flag.
+
+## Agent Access Token Management
 
 To list all agent access tokens:
 ```
