@@ -216,7 +216,7 @@ environment types (QA, Dev, etc.) or system types (CentOS, RHEL, etc.).
 
 To show details about an agent access token:
 ```
-$ lacework agent token create <token>
+$ lacework agent token show <token>
 ```
 
 **WARNING:** By design, agent tokens cannot be deleted.
