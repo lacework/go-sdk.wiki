@@ -490,8 +490,8 @@ features that improve the customer experience.
 The Lacework CLI collects telemetry, such as generic usage metrics, system and environment information, and errors.
 For details of the types of telemetry collected, see [Types of Information Collected](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#types-of-information-collected).
 
-The Lacework CLI does not collect personal information or sensitive information passed through arguments or flags,
-such as usernames and passwords.
+The Lacework CLI does **not** collect personal information, such as IP address. It also does **not** collect sensitive information
+passed through arguments or flags, such as usernames and passwords.
 
 ## Opting Out of Telemetry
 
