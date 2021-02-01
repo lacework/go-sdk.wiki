@@ -1,4 +1,4 @@
-<img src="https://techally-content.s3-us-west-1.amazonaws.com/public-content/lacework_logo_full.png" width="600">
+<img src="https://techally-artifacts.s3-us-west-2.amazonaws.com/lacework-cli-prod/lacework-cli-logo.png" width="600">
 
 The Lacework Command Line Interface is a tool that helps you manage the
 Lacework cloud security platform. You can use it to manage compliance
@@ -16,6 +16,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Container Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#container-vulnerability-assessments)
 * [Host Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#host-vulnerability-assessments)
 * [How to call Lacework's RestfulAPI directly](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#raw-lacework-api)
+* [Telemetry](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#telemetry)
 
 # Installation
 
@@ -26,8 +27,8 @@ $ curl https://raw.githubusercontent.com/lacework/go-sdk/master/cli/install.sh |
 
 ## Powershell:
 ```
-C:\> Set-ExecutionPolicy Bypass -Scope Process -Force
-C:\> iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/lacework/go-sdk/master/cli/install.ps1'))
+PS C:\> Set-ExecutionPolicy Bypass -Scope Process -Force
+PS C:\> iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/lacework/go-sdk/master/cli/install.ps1'))
 ```
 
 # Configuration
@@ -479,3 +480,38 @@ $ lacework api get /external/integrations/schema/AWS_CFG
 For a complete list of available API endpoints visit:
 
 * https://YOUR-ACCOUNT.lacework.net/api/v1/external/docs
+
+# Telemetry
+
+At Lacework, we develop and launch services thinking of our customers first. We thrive when we have customer feedback.
+Telemetry is additional information that helps us to better understand our customer's needs, diagnose issues, and deliver
+features that improve the customer experience.
+
+The Lacework CLI collects telemetry, such as generic usage metrics, system and environment information, and errors.
+For details of the types of telemetry collected, see [Types of Information Collected](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#types-of-information-collected).
+
+The Lacework CLI does not collect personal information or sensitive information passed through arguments or flags,
+such as usernames and passwords.
+
+## Opting Out of Telemetry
+
+Users can opt-out of telemetry for the Lacework CLI by setting the environment variable `LW_TELEMETRY_DISABLE` to true.
+
+_**NOTE:** You must repeat the command for each new terminal or session._
+
+### Unix:
+
+```
+$ export LW_TELEMETRY_DISABLE=1
+```
+
+### Windows:
+
+```
+PS C:\> setx LW_TELEMETRY_DISABLE 1
+```
+
+## Types of Information Collected
+* Usage information – Commands and subcommands that are run.
+* Errors and diagnostic information – The status and duration of commands that are run, including exit codes, and failures when connecting to the Lacework API.
+* System and environment information – The version, operating system (Windows, Linux, or macOS), installation method, and the environment in which the Lacework CLI is executed (for example, inside a CI system, or a terminal).
