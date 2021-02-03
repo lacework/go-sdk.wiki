@@ -179,7 +179,7 @@ Use the command `lacework agent install <[user@]host>` for single-host installat
 agent via Secure Shell (SSH). When this command is executed without any additional flag, an interactive
 prompt will be launched to help gather the necessary authentication information to access the remote host.
 
-**NOTE:** For a complete list of supported installation methods see [Agent Install Options](https://support.lacework.com/hc/en-us/sections/360002375733-Agent-Install-Options)
+**NOTE:** For a complete list of supported installation methods, see [Agent Install Options](https://support.lacework.com/hc/en-us/sections/360002375733-Agent-Install-Options)
 
 To authenticate to the remote host with a username and password.
 ```
