@@ -296,6 +296,13 @@ $ lacework compliance aws get-report <account_id>
 
 You can extend the details of a compliance report by providing the `--details` flag,
 you can also download the report in PDF format by specifying the `--pdf` flag.
+You can filter the recommendations table with `--category`, 
+`--severity`, `--status`, `--service`  flags. 
+
+To use filtering flags on a compliance report:
+```
+$ lacework compliance aws get-report <account_id> --category s3 --status non-compliant --severity high
+```
 
 To run an ad-hoc compliance assessment use the command:
 ```
