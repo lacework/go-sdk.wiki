@@ -22,13 +22,13 @@ reports, external integrations, vulnerability scans, and other operations.
 
 ## Bash:
 ```
-$ curl https://raw.githubusercontent.com/lacework/go-sdk/master/cli/install.sh | bash
+$ curl https://raw.githubusercontent.com/lacework/go-sdk/main/cli/install.sh | bash
 ```
 
 ## Powershell:
 ```
 PS C:\> Set-ExecutionPolicy Bypass -Scope Process -Force
-PS C:\> iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/lacework/go-sdk/master/cli/install.ps1'))
+PS C:\> iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/lacework/go-sdk/main/cli/install.ps1'))
 ```
 
 ## Homebrew:
