@@ -1,5 +1,5 @@
 The release process of this repository is straightforward 🙌🏽 . Almost every step has been
-automated 💯, releases must be triggered from the `master` branch, make sure
+automated 💯, releases must be triggered from the `main` branch, make sure
 that you are located in this branch and that the branch is up-to-date.
 
 # Release it!
