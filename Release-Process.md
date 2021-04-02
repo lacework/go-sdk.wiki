@@ -20,20 +20,9 @@ To github.com:lacework/go-sdk.git
 --> go-sdk: Follow the above url and open a pull request
 ```
 
->This `make` command automatically generates the release notes at `RELEASE_NOTES.md`,  
->it updates the `CHANGELOG.md` and updates the `VERSION` file to clear the `-dev`
->tag.
-
-The next step requires human intervention, make sure to update and add relevant
-documentation to the release notes, look at previous releases for guidance:  
-- https://github.com/lacework/go-sdk/releases 💯 ⭐ 📝 
-
-Once you've finished updating and polishing the release notes, open a Pull Request
-(PR) by following the URL:
-* https://github.com/lacework/go-sdk/pull/new/release
-
-Use the content of the `RELEASE_NOTES.md` as the description of the PR. Here is an  
-example of how the PR should look like: https://github.com/lacework/go-sdk/pull/116
+This `make` command automatically generates the release notes at `RELEASE_NOTES.md`,  
+it updates the `CHANGELOG.md`, updates the `VERSION` file to clear the `-dev`
+tag and opens a pull request to review.
 
 This will allow team members to do any final review, wait for at least one approval,  
 then proceed to merge your PR! 🙌🏽 :shipit: ✨
