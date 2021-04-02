@@ -9,15 +9,10 @@ $ make release
 
 ...
 
-remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
-remote:
-remote: Create a pull request for 'release' on GitHub by visiting:
-remote:      https://github.com/lacework/go-sdk/pull/new/release
-remote:
-To github.com:lacework/go-sdk.git
- * [new branch]      release -> release
+--> go-sdk: opening GH pull request
 --> go-sdk:
---> go-sdk: Follow the above url and open a pull request
+--> go-sdk: It is time to review the release!
+--> go-sdk:     "https://github.com/lacework/go-sdk/pull/367"
 ```
 
 This `make` command automatically generates the release notes at `RELEASE_NOTES.md`,  
