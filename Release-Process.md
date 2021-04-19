@@ -3,6 +3,8 @@ automated 💯, releases must be triggered from the `main` branch, make sure
 that you are located in this branch and that the branch is up-to-date.
 
 # Release it!
+Before triggering a release, ensure that your `GITHUB_TOKEN` env var is set. See [GitHub docs for more info](https://docs.github.com/en/actions/reference/authentication-in-a-workflow).
+
 To trigger a new release, run the command:
 ```
 $ make release
