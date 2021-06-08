@@ -147,6 +147,8 @@ There are a few specific commands that have additional formats available:
 flag `--pdf`. (`lacework compliance [provider] get-report`)
 * **HTML**: For container vulnerability assessments, use the `--html` flag to render the assessment
 results in HTML format. (`lacework vulnerability container`)
+* **CSV**: For compliance reports (`lacework compliance [provider] get-report`) and host vulnerability
+data (`lacework vulnerability host`), you can pass the flag `--csv` to switch the output to CSV format.
 
 # Environment Variables
 Default configuration parameters found in the `.lacework.toml` may also be 
