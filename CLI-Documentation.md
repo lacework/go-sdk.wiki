@@ -133,6 +133,7 @@ will only make the sub-account configuration persist for the active terminal.
 1. Reconfigure your profile with the command `lacework configure`. This command
 will prompt you to select any sub-account that you have access to in your
 organizational account.
+![lacework configure for org admins](https://techally-artifacts.s3-us-west-2.amazonaws.com/github-go-sdk-imgs/lacework-configure-org-admins.gif)
 
 # Output Formats
 The Lacework CLI supports the following output formats:
