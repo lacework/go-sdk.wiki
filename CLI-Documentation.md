@@ -85,7 +85,7 @@ Then, when you run a command, you can specify a `--profile prod` and use the
 credentials and settings stored under that name.
 
 ```bash
-$ lacework integration list --profile prod
+lacework integration list --profile prod
 ```
 
 If there is no `--profile` option, the CLI will default to the `default` profile.
@@ -192,22 +192,22 @@ in your Lacework account.
 
 To list all configured integrations in your account:
 ```bash
-$ lacework integrations list
+lacework integrations list
 ```
 
 To show details about a specific integration:
 ```bash
-$ lacework integration show <int_guid>
+lacework integration show <int_guid>
 ```
 
 To delete an existing integration:
 ```bash
-$ lacework integration delete <int_guid>
+lacework integration delete <int_guid>
 ```
 
 To create a new integration:
 ```bash
-$ lacework integration create
+lacework integration create
 ```
 _**NOTE:** This command will open an interactive prompt that will guide you through the
 creation of an integration._
@@ -228,12 +228,12 @@ prompt will be launched to help gather the necessary authentication information 
 
 To authenticate to the remote host with a username and password.
 ```
-$ lacework agent install <host> --ssh_username <your-user> --ssh_password <secret>
+lacework agent install <host> --ssh_username <your-user> --ssh_password <secret>
 ```
 
 To authenticate to the remote host with an identity file instead.
 ```
-$ lacework agent install <user@host> -i /path/to/your/key
+lacework agent install <user@host> -i /path/to/your/key
 ```
 
 ![lacework-cli-agent-install-release](https://user-images.githubusercontent.com/5712253/103636405-26d83100-4f07-11eb-8bcf-0784a5abd8af.gif)
@@ -245,7 +245,7 @@ select a token and pass it to the `--token` flag.
 
 To list all agent access tokens:
 ```
-$ lacework agent token list
+lacework agent token list
 ```
 
 **IMPORTANT:** Agent tokens should be treated as secret and not published. A token uniquely
@@ -255,7 +255,7 @@ When complete, the old token can safely be disabled without interrupting Lacewor
 
 To create a new agent access token:
 ```
-$ lacework agent token create <name> [description]
+lacework agent token create <name> [description]
 ```
 **NOTE:** The `[description]` is an optional argument.
 
@@ -264,24 +264,24 @@ environment types (QA, Dev, etc.) or system types (CentOS, RHEL, etc.).
 
 To show details about an agent access token:
 ```
-$ lacework agent token show <token>
+lacework agent token show <token>
 ```
 
 **WARNING:** By design, agent tokens cannot be deleted.
 
 To disable an agent access token:
 ```
-$ lacework agent token update <token> --disable
+lacework agent token update <token> --disable
 ```
 
 To enable an agent access token:
 ```
-$ lacework agent token update <token> --enable
+lacework agent token update <token> --enable
 ```
 
 You can also update the name and/or description of any agent access token with the command:
 ```
-$ lacework agent token update <token> --name dev --description "k8s deployment for dev env"
+lacework agent token update <token> --name dev --description "k8s deployment for dev env"
 ```
 
 # Lacework Event Insights
@@ -291,7 +291,7 @@ of events happening in your Lacework account.
 You can quickly see the list of all the events from the last 7 days in your account with
 their severity:
 ```
-$ lacework events list
+lacework events list
 ```
 
 There are three different options to filter results by time periods:
@@ -301,22 +301,22 @@ There are three different options to filter results by time periods:
 
 For example, to show all events from the past day:
 ```
-$ lacework events list --days 1
+lacework events list --days 1
 ```
 
 To show all the events from a specific start time that has severity medium and above (Critical, High, and Medium):
 ```
-$ lacework events list --start 2020-08-26T23:28:29Z --severity medium
+lacework events list --start 2020-08-26T23:28:29Z --severity medium
 ```
 
 To drill into an event and show its details, use the command:
 ```
-$ lacework event show <event_id>
+lacework event show <event_id>
 ```
 
 To open an event in the Lacework Console for further investigation:
 ```
-$ lacework event open <event_id>
+lacework event open <event_id>
 ```
 
 # Manage Compliance Reports
@@ -326,12 +326,12 @@ the three major cloud providers we support, AWS, Google Cloud, and Azure Cloud.
 
 To list all AWS accounts configured in your account:
 ```
-$ lacework compliance aws list-accounts
+lacework compliance aws list-accounts
 ```
 
 To visualize a compliance report for an AWS account:
 ```
-$ lacework compliance aws get-report <account_id>
+lacework compliance aws get-report <account_id>
 ```
 
 You can extend the details of a compliance report by providing the `--details` flag,
@@ -341,12 +341,12 @@ You can filter the recommendations table with `--category`,
 
 To use filtering flags on a compliance report:
 ```
-$ lacework compliance aws get-report <account_id> --category s3 --status non-compliant --severity high
+lacework compliance aws get-report <account_id> --category s3 --status non-compliant --severity high
 ```
 
 To run an ad-hoc compliance assessment use the command:
 ```
-$ lacework compliance aws run-assessment <account_id>
+lacework compliance aws run-assessment <account_id>
 ```
 
 **NOTE: You can view reports and run assessments for Azure Cloud with the sub-command
@@ -385,12 +385,12 @@ pass this flag multiple times to filter on multiple repositories)
 
 To view all of the containers active in your environment with vulnerabilities that have fixes:
 ```
-$ lacework vulnerability container list-assessments --active --fixable
+lacework vulnerability container list-assessments --active --fixable
 ```
 
 To view a specific container vulnerability assessment use the command:
 ```
-$ lacework vulnerability container show-assessment <sha256:hash>
+lacework vulnerability container show-assessment <sha256:hash>
 ```
 
 > By default, this command expects a sha256 image digest or tag. To lookup an
@@ -406,7 +406,7 @@ Additionally, there are a few more flags you can use to modify the output of the
 
 To request an on-demand container vulnerability scan run the command:
 ```
-$ lacework vulnerability container scan run <registry> <repository> <tag|digest>
+lacework vulnerability container scan run <registry> <repository> <tag|digest>
 ```
 Where:
 * `<registry>` is the container registry where the container image has been published
@@ -416,14 +416,14 @@ Where:
 Scans can take up to 15 minutes to return results, to verify the status of the container 
 vulnerability scan and view the assessment results, use the command:
 ```
-$ lacework vulnerability container scan-status <request_id>
+lacework vulnerability container scan-status <request_id>
 ```
 
 The following is an example of integrating the `lacework vulnerability container` command into a 
 CI pipeline. The specific example requests an on-demand container vulnerability scan and waits
 for the scan to complete (results will be displayed in the terminal):
 ```
-$ lacework vulnerability container scan run <registry> <repository> <tag|digest> --poll --noninteractive
+lacework vulnerability container scan run <registry> <repository> <tag|digest> --poll --noninteractive
 ```
 > The `--noninteractive` flag disables interactive progress bars. ⏲️
 
@@ -460,7 +460,7 @@ for on-demand scanning of vulnerabilities.
 
 To list the CVEs found in the hosts in your environment:
 ```
-$ lacework vulnerability host list-cves
+lacework vulnerability host list-cves
 ```
 
 Additionally, you can filter results with the following flags:
@@ -470,7 +470,7 @@ Additionally, you can filter results with the following flags:
 
 To list the hosts that contain a specific CVE in your environment:
 ```
-$ lacework vulnerability host list-hosts <cve_id>
+lacework vulnerability host list-hosts <cve_id>
 ```
 Additionally, you can filter results with the following flags:
 * `--online` only show hosts that are online
@@ -479,7 +479,7 @@ Additionally, you can filter results with the following flags:
 To request an on-demand host vulnerability assessment of your software packages 
 to determine if the packages contain any common vulnerabilities and exposures:
 ```
-$ lacework vulnerability host scan-pkg-manifest '{
+lacework vulnerability host scan-pkg-manifest '{
     "os_pkg_info_list": [
         {
             "os":"Ubuntu",
@@ -498,18 +498,18 @@ $ lacework vulnerability host scan-pkg-manifest '{
 To generates a package-manifest formatted for usage with the Lacework scan
 package-manifest API:
 ```
-$ lacework vulnerability host generate-pkg-manifest
+lacework vulnerability host generate-pkg-manifest
 ```
 
-To automatically generate a package-manifest from the localhost and send it directly
+To automatically generate a package manifest from the localhost and send it directly
 to the Lacework scan package-manifest API:
 ```
-$ lacework vulnerability host scan-pkg-manifest --local
+lacework vulnerability host scan-pkg-manifest --local
 ```
 
 To show the results of a host vulnerability assessment:
 ```
-$ lacework vulnerability host show-assessment <machine_id>
+lacework vulnerability host show-assessment <machine_id>
 ```
 Additionally, you can filter results with the following flags:
 * `--active` will display only vulnerabilities that are active within your environment
@@ -517,22 +517,33 @@ Additionally, you can filter results with the following flags:
 * `--packages` modify the output format to show a list of packages with CVE count
 
 # Raw Lacework API
-Use the `api` command to access raw Lacework's RestfulAPI, useful when there
-are no available CLI commands that match an API endpoint or to troubleshoot
-the behavior of the CLI sub-commands. This is considered an advanced command.
+Use the `api` command to access raw Lacework's API. The command is useful
+to troubleshoot the behavior of commands, access both API v1 & v2, etc. This
+is considered an advanced command.
 
-An example of an endpoint you can access that is not abstracted by the CLI is
-the `/external/integrations/schema/{TYPE}`, this API will return the integration
+## For APIv1
+An example of an APIv1 endpoint you can access that is not abstracted by the CLI
+is the `/v1/external/integrations/schema/{TYPE}`, this API will return the integration
 schema for the passed integration type.
 
-To see the schema for the `AWS_CFG` integration type run:
+To see the schema of the `AWS_CFG` integration type run:
 ```bash
-$ lacework api get /external/integrations/schema/AWS_CFG
+lacework api get /v1/external/integrations/schema/AWS_CFG
 ```
 
-For a complete list of available API endpoints visit:
+For a complete list of available APIv1 endpoints visit:
 
 * https://YOUR-ACCOUNT.lacework.net/api/v1/external/docs
+
+## For APIv2
+You can also send APIv2 requests such as `/v2/schemas`, this API will return the
+list of all available Lacework schemas:
+```bash
+lacework api get /v2/schemas
+```
+For a complete list of available APIv2 endpoints visit:
+
+* https://YOUR-ACCOUNT.lacework.net/api/v2/docs
 
 # Telemetry
 
