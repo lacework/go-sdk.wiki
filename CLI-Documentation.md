@@ -16,7 +16,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Manage Compliance Reports](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-compliance-reports)
 * [Container Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#container-vulnerability-assessments)
 * [Host Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#host-vulnerability-assessments)
-* [How to call Lacework's RestfulAPI directly](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#raw-lacework-api)
+* [How to call Lacework's API directly](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#raw-lacework-api)
 * [Telemetry](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#telemetry)
 
 # Installation
