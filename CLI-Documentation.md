@@ -7,6 +7,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Installation](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#installation)
 * [Configuration](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#configuration)
 * [Multiple Profiles](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#multiple-profiles)
+* [Organizational Accounts](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#organizational-accounts)
 * [Output Formats](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#output-formats)
 * [Environment Variables](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#environment-variables)
 * [Manage External Integrations](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-external-integrations)
@@ -100,6 +101,39 @@ $ lacework configure list
   > default   | dev-account   | DEVACCOT_03C8910D0BDCDBD2AFD4355A1C5284104AAA2AE5253938C | *****************************98f1
 ```
 
+# Organizational Accounts
+An organization can contain multiple accounts so you can manage
+components such as alerts, resource groups, team members, and audit
+logs at a more granular level inside an organization. A team member
+may have access to multiple accounts and can easily switch between them.
+
+_**Note:** To enroll your account in an organization follow the
+[Organization Enrollment Process](https://support.lacework.com/hc/en-us/articles/360041727394-Organization-Overview) documentation._
+
+Use the global flag `--subaccount` to switch to a different account
+inside your organizational account.
+
+For example, having a `default` profile that has access to your primary
+account named `my-company`:
+```toml
+[default]
+  account = "my-company"
+  api_key = "my-api-key"
+  api_secret = "my-api-secret"
+  version = 2
+```
+
+To access your sub-account named `business-unit` you would pass the
+flag `--subaccount business-unit` to any command.
+
+There are two ways to set a sub-account persistently:
+
+1. Exporting the environment variable `LW_SUBACCOUNT="<YOUR_SUBACCOUNT>"`. This
+will only make the sub-account configuration persist for the active terminal.
+1. Reconfigure your profile with the command `lacework configure`. This command
+will prompt you to select any sub-account that you have access to in your
+organizational account.
+
 # Output Formats
 The Lacework CLI supports the following output formats:
 
@@ -120,14 +154,19 @@ overridden by setting environment variables prefixed with `LW_`.
 
 To override the `account`, `api_key`, and `api_secret` configurations:
 ```
-$ export LW_ACCOUNT="<YOUR_ACCOUNT>"
-$ export LW_API_KEY="<YOUR_API_KEY>"
-$ export LW_API_SECRET="<YOUR_API_SECRET>"
+export LW_ACCOUNT="<YOUR_ACCOUNT>"
+export LW_API_KEY="<YOUR_API_KEY>"
+export LW_API_SECRET="<YOUR_API_SECRET>"
 ```
 
 To switch to a different profile permanently in your current terminal:
 ```
-$ export LW_PROFILE=prod
+export LW_PROFILE=prod
+```
+
+For org admins only, to switch to a different sub-account permanently in your current terminal:
+```
+export LW_SUBACCOUNT=business-unit
 ```
 
 This is a list of all environment variables that can be used to modify the
@@ -145,6 +184,7 @@ operation of the Lacework CLI.
 |`LW_ACCOUNT="<account>"`|account subdomain of URL (i.e. `<ACCOUNT>.lacework.net`)|
 |`LW_API_KEY="<key>"`|API access key id|
 |`LW_API_SECRET="<secret>"`|API secret access key|
+|`LW_SUBACCOUNT="<sub-account>"`|sub-account name inside your organization (org admins only)|
 
 # Manage External Integrations
 The `lacework integration` command will help you manage the external integrations
