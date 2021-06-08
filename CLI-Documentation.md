@@ -552,7 +552,7 @@ Telemetry is additional information that helps us to better understand our custo
 features that improve the customer experience.
 
 The Lacework CLI collects telemetry, such as generic usage metrics, system and environment information, and errors.
-For details of the types of telemetry collected, see [Types of Information Collected](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#types-of-information-collected).
+For more details about types of telemetry collected, see [Types of Information Collected](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#types-of-information-collected).
 
 The Lacework CLI does **not** collect personal information, such as IP address. It also does **not** collect sensitive information
 passed through arguments or flags, such as usernames and passwords.
@@ -566,13 +566,13 @@ _**NOTE:** You must repeat the command for each new terminal or session._
 ### Unix:
 
 ```
-$ export LW_TELEMETRY_DISABLE=1
+export LW_TELEMETRY_DISABLE=1
 ```
 
 ### Windows:
 
 ```
-PS C:\> setx LW_TELEMETRY_DISABLE 1
+setx LW_TELEMETRY_DISABLE 1
 ```
 
 ## Types of Information Collected
