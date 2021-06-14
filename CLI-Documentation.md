@@ -366,10 +366,8 @@ prioritization through the ability to sort assessments by what is actively runni
 the environment, and by filtering on vulnerabilities that have fixes. 
 
 Additionally, the CLI makes it easy to request on-demand scans of new images designed
-for continuous integration (CI) pipelines. You can find more information on [Integrating
- the Lacework CLI with Continuous Integration (CI) Pipelines](https://support.lacework.com/hc/en-us/articles/360052476154-Integrate-Lacework-APIs-with-Continuous-Integration-CI-Pipelines). 
-
-There is also a blog post on [Integrating Lacework with Jenkins CI](https://www.lacework.com/running-with-jenkins/).
+for continuous integration (CI) pipelines. You can find more information on our blog
+post [Integrating Lacework with Jenkins CI](https://www.lacework.com/running-with-jenkins/).
 
 _**NOTE:** Periodic vulnerability scans run approximately every hour._
 
@@ -409,7 +407,7 @@ Additionally, there are a few more flags you can use to modify the output of the
 
 To request an on-demand container vulnerability scan run the command:
 ```
-lacework vulnerability container scan run <registry> <repository> <tag|digest>
+lacework vulnerability container scan <registry> <repository> <tag|digest>
 ```
 Where:
 * `<registry>` is the container registry where the container image has been published
