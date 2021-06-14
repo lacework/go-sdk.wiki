@@ -424,7 +424,7 @@ The following is an example of integrating the `lacework vulnerability container
 CI pipeline. The specific example requests an on-demand container vulnerability scan and waits
 for the scan to complete (results will be displayed in the terminal):
 ```
-lacework vulnerability container scan run <registry> <repository> <tag|digest> --poll --noninteractive
+lacework vulnerability container scan <registry> <repository> <tag|digest> --poll --noninteractive
 ```
 > The `--noninteractive` flag disables interactive progress bars. ⏲️
 
