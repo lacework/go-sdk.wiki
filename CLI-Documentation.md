@@ -135,6 +135,11 @@ will prompt you to select any sub-account that you have access to in your
 organizational account.
 ![lacework configure for org admins](https://techally-artifacts.s3-us-west-2.amazonaws.com/github-go-sdk-imgs/lacework-configure-org-admins.gif)
 
+To list all accounts in your organization:
+```
+lacework account list
+```
+
 # Output Formats
 The Lacework CLI supports the following output formats:
 
