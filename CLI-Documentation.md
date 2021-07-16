@@ -183,6 +183,7 @@ operation of the Lacework CLI.
 | Environment Variable | Description |
 |----------------------|-------------|
 |`LW_NOCOLOR=1`|turn off colors|
+|`LW_NOCACHE=1`|turn off caching|
 |`LW_DEBUG=1`|turn on debug logging|
 |`LW_JSON=1`|switch commands output from human-readable to JSON format|
 |`LW_NONINTERACTIVE=1`|disable interactive progress bars (i.e. spinners)|
