@@ -560,7 +560,7 @@ To execute a query.
 
     lacework query run <query_id>
 
-** NOTE: LQL syntax may change. **
+_**NOTE: LQL syntax may change.**_
 
 To view all the policies in your Lacework account.
 
