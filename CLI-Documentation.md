@@ -16,6 +16,7 @@ reports, external integrations, vulnerability scans, and other operations.
 * [Manage Compliance Reports](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#manage-compliance-reports)
 * [Container Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#container-vulnerability-assessments)
 * [Host Vulnerability Assessments](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#host-vulnerability-assessments)
+* [LQL Queries and Policies Overview](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#lql-queries-and-policies-overview)
 * [How to call Lacework's API directly](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#raw-lacework-api)
 * [Telemetry](https://github.com/lacework/go-sdk/wiki/CLI-Documentation#telemetry)
 
@@ -531,6 +532,51 @@ Additionally, you can filter results with the following flags:
 * `--active` will display only vulnerabilities that are active within your environment
 * `--fixable` will display only vulnerabilities with fixes
 * `--packages` modify the output format to show a list of packages with CVE count
+
+# LQL Queries and Policies Overview
+To provide customizable specification of datasets, Lacework provides the Lacework Query Language (LQL).
+LQL is a human-readable text syntax for specifying selection, filtering, and manipulation of data. It
+overlaps with SQL in its syntax and what it allows.
+
+Currently, Lacework has introduced LQL for the configuration of AWS CloudTrail policies and queries. This
+means you can use LQL to customize AWS CloudTrail policies only. For all other policies, use the previously
+existing methods.
+
+Lacework ships a set of default LQL queries that are available in your account.
+
+For more information about LQL, visit:
+
+   https://support.lacework.com/hc/en-us/articles/4402301824403-LQL-Overview
+
+To view all LQL queries in your Lacework account.
+
+    lacework query ls
+
+To show a query.
+
+    lacework query show <query_id>
+
+To execute a query.
+
+    lacework query run <query_id>
+
+** NOTE: LQL syntax may change. **
+
+To view all the policies in your Lacework account.
+
+    lacework policy ls
+
+To view more details about a single policy.
+
+    lacework policy show <policy_id>
+
+To view the LQL query associated with the policy, use the query id shown.
+
+    lacework query show <query_id>
+
+Limitations:
+  * The maximum number of records that each policy will return is 1000
+  * The maximum number of API calls is 120 per hour for ad-hoc LQL query executions
 
 # Raw Lacework API
 Use the `api` command to access raw Lacework's API. The command is useful
