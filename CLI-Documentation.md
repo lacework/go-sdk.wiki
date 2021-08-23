@@ -229,7 +229,7 @@ To analyze application, host, and user behavior, Lacework uses a lightweight age
 which securely forwards collected metadata to the Lacework platform for analysis. The
 agent requires minimal system resources and runs on [most Linux distributions](https://support.lacework.com/hc/en-us/articles/360005230014-Supported-Operating-Systems).
 
-Use the command `lacework agent install <[user@]host>` for single-host installation of the Lacework
+Use the command `lacework agent install <[user@]host[:port]>` for single-host installation of the Lacework
 agent via Secure Shell (SSH). When this command is executed without any additional flag, an interactive
 prompt will be launched to help gather the necessary authentication information to access the remote host.
 
@@ -249,6 +249,15 @@ lacework agent install <user@host> -i /path/to/your/key
 
 To provide an agent access token of your choice, use the command `lacework agent token list`,
 select a token and pass it to the `--token` flag.
+
+To authenticate to the remote host on a non-standard SSH port use the '--ssh_port' flag or
+pass it directly via the argument.
+```
+lacework agent install <user@host:port>
+```
+
+To bypass the question to add unknown host keys to the `~/.ssh/known_hosts` file, use the flag
+`--trust_host_key`.
 
 ## Agent Access Token Management
 
