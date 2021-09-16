@@ -379,13 +379,7 @@ container` sub-command with a number of capabilities to retrieve data about cont
 vulnerability assessments, which is designed for individuals or teams responsible for 
 tracking and remediating vulnerabilities by providing relevant data to help with 
 prioritization through the ability to sort assessments by what is actively running in 
-the environment, and by filtering on vulnerabilities that have fixes. 
-
-Additionally, the CLI makes it easy to request on-demand scans of new images designed
-for continuous integration (CI) pipelines. You can find more information on our blog
-post [Integrating Lacework with Jenkins CI](https://www.lacework.com/running-with-jenkins/).
-
-_**NOTE:** Periodic vulnerability scans run approximately every hour._
+the environment, and by filtering on vulnerabilities that have available fixes. 
 
 To view all of the container vulnerability assessments for your Lacework account
 for the last 7 days (default):
