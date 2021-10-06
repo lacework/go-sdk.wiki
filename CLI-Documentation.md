@@ -572,6 +572,57 @@ Limitations:
   * The maximum number of records that each policy will return is 1000
   * The maximum number of API calls is 120 per hour for ad-hoc LQL query executions
 
+## Relative Time Specifiers for LQL Queries
+The Lacework CLI is dedicated to making the execution of LQL queries as simple as possible.
+While the API requires a strict RFC3339 Date and Time specification, the Lacework CLI introduces
+the concept of relative time specifiers.
+
+Relative times allow a user to represent time values dynamically by using specifiers to communicate how to offset from the current time. For instance, a relative time of `-24h` would produce a date/time that was 24 hours less the current time. Relative times can also snap to a particular time. For instance, a relative time of `@d` would represent the start of the current day.
+
+A relative time has 3 components:
+1. A signed (+/-) integer.
+2. A relative time unit.
+3. A relative time snap.
+
+Lacework supports the following relative time units:
+* y - year
+* mon - month
+* w - week
+* d - day
+* h - hour
+* m - minute
+* s - second
+
+A few more things to consider:
+To represent the current time, one can either specify `now` or `+0s`.
+When specifying an integer and relative time unit, snaps are optional.
+When specifying a snap, the integer and relative time unit are optional. For instance, `@d` is actually interpreted as `+0s@d`.
+
+Usage:
+`lacework query run --start -1d@d --end @d`
+
+## Natural Time Ranges for LQL Queries
+Natural time ranges allow a user to represent time range values using natural language. For instance, a natural time range of `yesterday` would represent a relative start time of `-1d@d` and a relative end time of `@d`.
+
+A natural time has 3 components:
+1. An adjective.
+2. A positive number (only when using the last adjective).
+3. The full text representation of a relative time unit (i.e. year/years).
+
+We support the following adjectives (disambiguating previous and last by design):
+* this/current
+* previous
+* last
+
+A few more things to consider:
+* last implies "in the last". So last week reads as "in the last week" and represents a start time of `-1w` and an end time of `now`.
+* previous will always snap. So previous week represents a start time of `-1w@w` and an end time of `@w`.
+* `yesterday` is a valid natural time and is equivalent to previous day.
+* `today` is a valid natural time and is equivalent to this day or current day.
+
+Usage:
+`lacework query run --range "this month"`
+
 # Raw Lacework API
 Use the `api` command to access raw Lacework's API. The command is useful
 to troubleshoot the behavior of commands, access both API v1 & v2, etc. This
