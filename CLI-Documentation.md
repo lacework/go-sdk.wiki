@@ -572,6 +572,17 @@ Limitations:
   * The maximum number of records that each policy will return is 1000
   * The maximum number of API calls is 120 per hour for ad-hoc LQL query executions
 
+## Query Sources
+Several instinctive questions arise as one begins to write LQL queries.
+
+What are the data sources I can query?
+
+    lacework query list-sources
+
+What fields within the data source are available to me?
+
+    lacework query show-source <datasource_id>
+
 ## Relative Time Specifiers for LQL Queries
 The Lacework CLI is dedicated to making the execution of LQL queries as simple as possible.
 While the API requires a strict RFC3339 Date and Time specification, the Lacework CLI introduces
