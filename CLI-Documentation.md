@@ -313,6 +313,8 @@ their severity:
 lacework events list
 ```
 
+**NOTE: This command is limited to displaying 7 days of data.**
+
 There are three different options to filter results by time periods:
 1. Specify a start time with the flag `--start`
 2. Specify both, start and end times with the flags `--start` and `--end`
