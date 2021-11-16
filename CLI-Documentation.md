@@ -393,6 +393,7 @@ Additionally, you can filter results with the following flags:
 * `--fixable` will display only vulnerabilities with fixes
 * `--repository` will display assessments for the specific repository (Note: you may 
 pass this flag multiple times to filter on multiple repositories)
+* `--registry` will display assessments for the specific registry
 * `--start` specify the start of the time range in UTC (format: yyyy-MM-ddTHH:mm:ssZ)
 * `--end` specify the end of the time range in UTC (format: yyyy-MM-ddTHH:mm:ssZ)
 
